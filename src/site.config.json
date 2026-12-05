@@ -1,0 +1,63 @@
+{
+  "_readme": "Single source for links and facts that need real values. Edit, then run: node tools/build.mjs",
+
+  "siteUrl": "",
+  "_siteUrl": "Set to the live domain (e.g. https://example.com) to turn on canonical URLs, Open Graph URLs, sitemap.xml and robots.txt sitemap line.",
+  "siteName": "Griv Finance",
+
+  "signup": "#",
+  "login": "#",
+  "contactEmail": "",
+
+  "apps": {
+    "_note": "Store URLs. While both are empty the phone banner shows a 'Get started' button instead of store badges.",
+    "ios": "",
+    "android": ""
+  },
+
+  "subscribe": {
+    "_note": "URL that accepts a JSON POST {email}. While empty, the form validates but never claims to have subscribed anyone.",
+    "endpoint": ""
+  },
+
+  "ticker": {
+    "_note": "The scrolling strip under the hero. Only list things that are true today (e.g. live corridors or payout methods).",
+    "items": [
+      "Send to Africa",
+      "Receive from abroad",
+      "Pay suppliers",
+      "Get paid by clients",
+      "Personal transfers",
+      "Business payments"
+    ]
+  },
+
+  "stats": {
+    "_note": "Only real, current facts. Each {\"value\": \"\", \"label\": \"\"}. An empty list hides the row.",
+    "items": [
+      { "value": "2-way", "label": "Money into and out of Africa" },
+      { "value": "Personal", "label": "Send to family and friends" },
+      { "value": "Business", "label": "Pay suppliers, get paid by clients" }
+    ]
+  },
+
+  "testimonials": {
+    "_note": "Real customer quotes only, with permission. Each {\"quote\": \"\", \"name\": \"\", \"photo\": \"/assets/media/avatars/a1.jpg\"}. An empty list hides the section.",
+    "items": []
+  },
+
+  "social": {
+    "_note": "Profile URLs. Empty ones are not shown.",
+    "x": "",
+    "instagram": "",
+    "linkedin": "",
+    "facebook": ""
+  },
+
+  "links": {
+    "about": "#",
+    "privacy": "#",
+    "terms": "#",
+    "help": "#"
+  }
+}
