@@ -4,11 +4,13 @@ The single-page site for Griv Finance, the money-transfer arm of Griv. It's plai
 
 ## Edit and build
 
-1. Edit `src/index.html` for the page and `src/site.config.json` for links and facts.
-2. Run `node tools/build.mjs`. This writes `index.html` and `robots.txt`, plus `sitemap.xml` once `siteUrl` is set.
+1. Pages live in `src/pages/` (`index.html` is the home page, `about.html` is `/about/`). The shared head, nav and footer are in `src/partials/layout.html`. Links and facts are in `src/site.config.json`.
+2. Run `node tools/build.mjs`. This writes each page (`index.html`, `about/index.html`) and `robots.txt`, plus `sitemap.xml` once `siteUrl` is set.
+
+To add a page, create `src/pages/<name>.html` starting with `<!--page {"out": "<name>/index.html", "path": "/<name>/", "title": "…", "description": "…"} -->`.
 3. To preview, serve the folder, e.g. `python3 -m http.server 4320`.
 
-Commit the built `index.html`. Vercel serves the folder as is, with no build step.
+Commit the built HTML. Vercel serves the folder as is, with no build step.
 
 ## Config-driven pieces (`src/site.config.json`)
 

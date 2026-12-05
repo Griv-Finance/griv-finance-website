@@ -428,6 +428,56 @@ button, input { font: inherit; color: inherit; }
 .soc svg { width: 18px; height: 18px; }
 .foot-bot { margin-top: 68px; padding: 22px 0 40px; border-top: 1px solid var(--line); text-align: center; font-size: 16px; }
 
+/* ---------- About page ---------- */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 6px 14px 6px 10px;
+  border-radius: var(--r-pill); background: var(--white); font-size: 14px; font-weight: 500; letter-spacing: .02em;
+}
+.eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lava); }
+.sec .eyebrow, .split .eyebrow { background: var(--tile); border: 1px solid var(--tile-2); }
+.ab-hero { background: var(--cream); padding: 201px 0 120px; text-align: center; }
+.ab-h { max-width: 1000px; margin: 0 auto; font-size: 72px; font-weight: 500; line-height: 1.05; letter-spacing: -.045em; }
+.ab-h-mark svg { display: inline-block; width: 58px; height: 58px; margin: 0 6px; vertical-align: -6px; fill: var(--lava); animation: spin 14s linear infinite; }
+.ab-hero .btn { margin-top: 24px; }
+
+.ab-mission { padding-top: 140px; }
+.ab-mission .split-grid { grid-template-columns: minmax(0, 588fr) minmax(0, 652fr); }
+.ab-mission .split-copy { max-width: 588px; margin-left: 64px; }
+.ab-photo { height: 700px; border-radius: 40px; overflow: hidden; background: var(--tile); }
+.ab-photo img { width: 100%; height: 100%; object-fit: cover; }
+.ab-statement { margin-top: 28px; padding-left: 20px; border-left: 4px solid var(--lava); font-size: 26px; line-height: 1.35; letter-spacing: -.02em; }
+
+.ab-story { padding-top: 160px; }
+.ab-story-h { max-width: 900px; margin: 0 auto; }
+.story-card {
+  margin-top: 62px; padding: 64px; border-radius: 40px; background: var(--tile);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+}
+.story-card p { font-size: 20px; line-height: 30px; color: var(--ink-2); letter-spacing: -.01em; }
+.story-card p + p { margin-top: 20px; }
+.story-card .story-pull { color: var(--ink); font-size: 28px; line-height: 1.3; letter-spacing: -.025em; font-weight: 500; }
+
+.ab-values { padding-top: 160px; }
+.vgrid { margin-top: 62px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 25px; }
+.vcard {
+  grid-column: span 2; position: relative; min-height: 330px; padding: 36px 36px 40px; border-radius: 32px; overflow: hidden;
+  display: flex; flex-direction: column; isolation: isolate;
+}
+.vcard.vwide { grid-column: span 3; min-height: 280px; }
+.vnum { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--wood); color: var(--cream); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+.vcard h3 { margin-top: 72px; font-size: 32px; font-weight: 500; line-height: 1.05; letter-spacing: -.035em; max-width: 340px; }
+.vcard p { margin-top: 14px; max-width: 420px; font-size: 18px; line-height: 27px; color: var(--ink-2); }
+.vcard > svg { position: absolute; z-index: -1; right: -40px; top: -40px; width: 200px; height: 200px; fill: var(--lava); opacity: .08; }
+.vcard.t-peri > svg { fill: #3D4A00; }
+
+.team-banner { position: relative; height: 658px; border-radius: 40px; overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; }
+.team-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.team-banner::before { content: ""; position: absolute; inset: auto 0 0; height: 360px; background: linear-gradient(rgba(41, 17, 7, 0), rgba(41, 17, 7, .62)); }
+.team-banner .banner-h { padding: 0 56px 52px; text-align: left; }
+
+.ab-cta { padding-top: 160px; }
+.ab-cta .btn { margin-top: 32px; }
+
 /* ---------- Motion ---------- */
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -463,6 +513,16 @@ button, input { font: inherit; color: inherit; }
   .stats { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .foot-top { flex-direction: column; gap: 56px; }
   .foot-cols { padding-top: 0; flex-wrap: wrap; gap: 32px 56px; }
+  .ab-h { font-size: 60px; }
+  .ab-h-mark svg { width: 48px; height: 48px; }
+  .ab-mission .split-grid { grid-template-columns: 1fr; gap: 48px; }
+  .ab-mission .split-copy { margin: 0; max-width: 620px; }
+  .ab-photo { height: 560px; max-width: 668px; }
+  .story-card { grid-template-columns: 1fr; gap: 20px; padding: 48px; }
+  .vgrid { grid-template-columns: 1fr 1fr; }
+  .vcard, .vcard.vwide { grid-column: span 1; min-height: 300px; }
+  .vcard.vwide:last-child { grid-column: span 2; }
+  .team-banner { height: 520px; }
 }
 @media (max-width: 760px) {
   .wrap { padding: 0 16px; }
@@ -518,4 +578,20 @@ button, input { font: inherit; color: inherit; }
   .foot { padding-top: 88px; }
   .foot-cols { gap: 32px 40px; }
   .foot-bot { margin-top: 48px; font-size: 14px; }
+  .ab-hero { padding: 132px 0 80px; }
+  .ab-h { font-size: 44px; }
+  .ab-h-mark svg { width: 34px; height: 34px; vertical-align: -4px; }
+  .ab-mission, .ab-story, .ab-values, .ab-cta { padding-top: 96px; }
+  .ab-photo { height: 440px; border-radius: 28px; }
+  .ab-statement { font-size: 21px; }
+  .story-card { margin-top: 40px; padding: 28px 22px; border-radius: 28px; }
+  .story-card p { font-size: 17px; line-height: 26px; }
+  .story-card .story-pull { font-size: 22px; }
+  .vgrid { grid-template-columns: 1fr; margin-top: 40px; gap: 16px; }
+  .vcard, .vcard.vwide, .vcard.vwide:last-child { grid-column: auto; min-height: 0; padding: 28px 24px 30px; border-radius: 28px; }
+  .vcard h3 { font-size: 26px; margin-top: 40px; }
+  .vcard p { font-size: 16px; line-height: 25px; }
+  .team-banner { height: 460px; border-radius: 28px; }
+  .team-banner .banner-h { padding: 0 22px 28px; }
+  .team-banner .banner-h br { display: none; }
 }
