@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{@title}}</title>
+  <meta name="description" content="{{@description}}" />
+  <meta name="theme-color" content="#FEEDE0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{siteName}}" />
+  <meta property="og:title" content="{{@ogTitle}}" />
+  <meta property="og:description" content="{{@description}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {{@seo}}
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body class="{{@bodyClass}}">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="gp" transform="translate(-650 -315)" d="M187,0 L593,0 L735,142 C755,160 785,166 808,148 C820,138 822,122 822,104 L820,12 Q820,0 832,0 L912,0 Q922,0 930,8 L1118,205 Q1125,213 1125,224 L1125,600 Q1125,626 1100,627 L1042,630 Q1030,630 1022,622 L830,428 Q822,420 822,406 L822,360 C822,326 800,306 768,306 L398,306 Q386,306 377,297 L183,103 Q175,95 175,83 L175,12 Q175,0 187,0 Z"/>
+    <symbol id="mark" viewBox="-748 -748 1496 1496">
+      <use href="#gp" transform="translate(-98 -433)"/><use href="#gp" transform="translate(433 -98) rotate(90)"/>
+      <use href="#gp" transform="translate(98 433) rotate(180)"/><use href="#gp" transform="translate(-433 98) rotate(270)"/>
+    </symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path d="M11.5 4.5l-7 7M4.5 6v5.5H10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 16 16"><path d="M2 11.5l4-4 3 3 5-5M10 5.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="{{siteName}} home">
+      <span class="brand-tile">{{@mark}}</span>
+      <span class="brand-name">{{siteName}}</span>
+    </a>
+    <ul class="nav-l">
+      <li><a href="/">Home</a></li>
+      <li><a href="{{links.about}}">About</a></li>
+      <li><a href="/#features">Personal</a></li>
+      <li><a href="/#business">Business</a></li>
+    </ul>
+    <ul class="nav-r">
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="{{@contactHref}}">Contact</a></li>
+      <li><a class="nav-login" href="{{login}}">Log in</a></li>
+    </ul>
+    <a class="btn btn-sm nav-cta" href="{{signup}}">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </nav>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <a href="/">Home</a>
+    <a href="{{links.about}}">About</a>
+    <a href="/#features">Personal</a>
+    <a href="/#business">Business</a>
+    <a href="/#faq">FAQ</a>
+    <a href="{{@contactHref}}">Contact</a>
+    <a href="{{login}}">Log in</a>
+    <a class="btn" href="{{signup}}">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+{{@content}}
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-l">
+        <a class="foot-mark" href="/" aria-label="{{siteName}} home">
+          <svg viewBox="0 0 1566 1566" aria-hidden="true"><use href="#mark" x="70" y="70" width="1496" height="1496" class="fm-shadow"/><use href="#mark" width="1496" height="1496" class="fm-face"/></svg>
+        </a>
+        <form class="sub-form" data-endpoint="{{subscribe.endpoint}}" novalidate>
+          <label class="sr" for="sub-email">Email address</label>
+          <input id="sub-email" name="email" type="email" placeholder="Enter your email.." autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></button>
+        </form>
+        <p class="sub-note" role="status" aria-live="polite"><span class="dot"></span><span class="sub-msg">Subscribe for updates, new features and money transfer tips.</span></p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="fh">Products</p><ul><li><a href="/#features">Send money</a></li><li><a href="/#features">Receive money</a></li><li><a href="/#business">Business payments</a></li><li><a href="/#features">Supplier payments</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="{{links.about}}">About us</a></li><li><a href="{{@contactHref}}">Contact Us</a></li></ul></div>
+        <div><p class="fh">Support</p><ul><li><a href="{{links.help}}">Help Center</a></li><li><a href="/#faq">FAQs</a></li><li><a href="{{links.terms}}">Terms of service</a></li><li><a href="{{links.privacy}}">Privacy Policy</a></li></ul></div>
+        <!--if:social--><div><p class="fh">Social Media</p><div class="socs">{{@social}}</div></div><!--/if:social-->
+      </div>
+    </div>
+    <div class="foot-bot">
+      <p>© 2026 {{siteName}}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

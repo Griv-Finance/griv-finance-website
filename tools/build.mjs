@@ -1,15 +1,16 @@
-// Builds index.html from src/index.html + src/site.config.json.
+// Builds every page in src/pages/ into src/partials/layout.html, using src/site.config.json.
+//   Each page starts with <!--page {"out": "about/index.html", "path": "/about/", "title": "...", ...} -->
 //   {{a.b}}          -> escaped config value
 //   {{@name}}        -> generated block (see blocks below)
 //   <!--if:name-->…<!--/if:name-->  -> kept only when cond(name) is true
 // Run: node tools/build.mjs
-import { readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(readFileSync(join(root, 'src/site.config.json'), 'utf8'));
-const tpl = readFileSync(join(root, 'src/index.html'), 'utf8');
+const layout = readFileSync(join(root, 'src/partials/layout.html'), 'utf8');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const get = (path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), cfg);
@@ -48,10 +49,10 @@ const blocks = {
       ].filter(Boolean).join('')
     : `<a class="btn" href="${esc(cfg.signup)}">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>`,
   social: () => socials.map((k) => `<a class="soc" href="${esc(cfg.social[k])}" aria-label="${socialNames[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></a>`).join(''),
-  seo: () => site
-    ? `<link rel="canonical" href="${site}/" />\n  <meta property="og:url" content="${site}/" />\n  <meta property="og:image" content="${site}/assets/og.png" />\n  <meta name="twitter:image" content="${site}/assets/og.png" />`
+  seo: (pg) => site
+    ? `<link rel="canonical" href="${site}${pg.path}" />\n  <meta property="og:url" content="${site}${pg.path}" />\n  <meta property="og:image" content="${site}/assets/og.png" />\n  <meta name="twitter:image" content="${site}/assets/og.png" />`
     : '',
-  contactHref: () => (cfg.contactEmail ? `mailto:${esc(cfg.contactEmail)}` : '#faq'),
+  contactHref: () => (cfg.contactEmail ? `mailto:${esc(cfg.contactEmail)}` : '/#faq'),
   mark: () => mark(),
 };
 
@@ -62,25 +63,44 @@ const conds = {
   social: socials.length > 0,
 };
 
-let out = tpl.replace(/<!--if:(\w+)-->([\s\S]*?)<!--\/if:\1-->/g, (_, k, body) => {
-  if (!(k in conds)) throw new Error(`Unknown condition: ${k}`);
-  return conds[k] ? body : '';
+const fill = (str, pg) => {
+  let out = str.replace(/<!--if:(\w+)-->([\s\S]*?)<!--\/if:\1-->/g, (_, k, body) => {
+    if (!(k in conds)) throw new Error(`Unknown condition: ${k}`);
+    return conds[k] ? body : '';
+  });
+  out = out.replace(/\{\{@(\w+)\}\}/g, (_, k) => {
+    if (k in pg) return k === 'content' ? pg.content : esc(fill(String(pg[k]), {}));
+    if (!blocks[k]) throw new Error(`Unknown block: ${k}`);
+    return blocks[k](pg);
+  });
+  return out.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
+    const v = get(k);
+    if (v === undefined) throw new Error(`Missing config value: ${k}`);
+    return esc(v);
+  });
+};
+
+const pages = readdirSync(join(root, 'src/pages')).filter((f) => f.endsWith('.html')).map((f) => {
+  const raw = readFileSync(join(root, 'src/pages', f), 'utf8');
+  const m = raw.match(/^<!--page (\{[\s\S]*?\}) -->\n/);
+  if (!m) throw new Error(`${f}: missing <!--page {...} --> header`);
+  const meta = JSON.parse(m[1]);
+  return { ...meta, ogTitle: meta.ogTitle || meta.title, bodyClass: meta.bodyClass || '', content: raw.slice(m[0].length) };
 });
-out = out.replace(/\{\{@(\w+)\}\}/g, (_, k) => {
-  if (!blocks[k]) throw new Error(`Unknown block: ${k}`);
-  return blocks[k]();
-});
-out = out.replace(/\{\{([\w.]+)\}\}/g, (_, k) => {
-  const v = get(k);
-  if (v === undefined) throw new Error(`Missing config value: ${k}`);
-  return esc(v);
-});
-out = out.replace(/\n{3,}/g, '\n\n');
-writeFileSync(join(root, 'index.html'), out);
+
+const built = [];
+for (const pg of pages) {
+  pg.content = fill(pg.content, pg);
+  const out = fill(layout, pg).replace(/\n{3,}/g, '\n\n');
+  const dest = join(root, pg.out);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, out);
+  built.push([pg, out]);
+}
 
 // Sitemap + robots only make sense once the domain is known.
 if (site) {
-  writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n</urlset>\n`);
+  writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 } else {
   if (existsSync(join(root, 'sitemap.xml'))) rmSync(join(root, 'sitemap.xml'));
@@ -88,7 +108,7 @@ if (site) {
 }
 
 // Basic link check: every local src/href must exist.
-const missing = [...out.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)]
-  .map((m) => m[1]).filter((p) => p !== '/' && !existsSync(join(root, p)));
+const missing = built.flatMap(([, out]) => [...out.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)].map((m) => m[1]))
+  .filter((p) => p !== '/' && !existsSync(join(root, p)));
 if (missing.length) { console.error('Missing local files:\n  ' + [...new Set(missing)].join('\n  ')); process.exit(1); }
-console.log(`Built index.html (${(out.length / 1024).toFixed(1)} KB)${site ? ' + sitemap.xml' : ''}`);
+console.log(`Built ${built.map(([p, o]) => `${p.out} (${(o.length / 1024).toFixed(1)} KB)`).join(', ')}${site ? ' + sitemap.xml' : ''}`);
