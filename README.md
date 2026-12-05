@@ -25,6 +25,6 @@ Commit the built `index.html`. Vercel serves the folder as is, with no build ste
 
 ## Notes
 
-- The hero video (`assets/media/hero-globe.mp4`) is recoloured live in the browser by the SVG filter `#gmap` in `src/index.html`. The file itself is unchanged.
+- The hero video (`assets/media/hero-globe-griv.mp4`) has the Griv colours baked in and is cropped to the dome. It's plain H.264 MP4, so it looks the same in every browser, Safari included.
 - The phone banner's app screen is HTML positioned over the photo (`.screen` in `css/styles.css`), so the copy can be edited.
 - The flags in `assets/flags/` come from [flag-icons](https://github.com/lipis/flag-icons) (MIT licence).
