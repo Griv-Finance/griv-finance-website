@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Griv Finance — Send money into and out of Africa</title>
+  <meta name="description" content="Send money into Africa and out to the world. Family transfers, supplier payments and getting paid by clients abroad, in one place." />
+  <meta name="theme-color" content="#FEEDE0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Griv Finance" />
+  <meta property="og:title" content="Griv Finance — Move money without borders" />
+  <meta property="og:description" content="Send money into Africa and out to the world, for individuals and businesses." />
+  <meta name="twitter:card" content="summary_large_image" />
+  
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="gp" transform="translate(-650 -315)" d="M187,0 L593,0 L735,142 C755,160 785,166 808,148 C820,138 822,122 822,104 L820,12 Q820,0 832,0 L912,0 Q922,0 930,8 L1118,205 Q1125,213 1125,224 L1125,600 Q1125,626 1100,627 L1042,630 Q1030,630 1022,622 L830,428 Q822,420 822,406 L822,360 C822,326 800,306 768,306 L398,306 Q386,306 377,297 L183,103 Q175,95 175,83 L175,12 Q175,0 187,0 Z"/>
+    <symbol id="mark" viewBox="-748 -748 1496 1496">
+      <use href="#gp" transform="translate(-98 -433)"/><use href="#gp" transform="translate(433 -98) rotate(90)"/>
+      <use href="#gp" transform="translate(98 433) rotate(180)"/><use href="#gp" transform="translate(-433 98) rotate(270)"/>
+    </symbol>
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-in" viewBox="0 0 16 16"><path d="M11.5 4.5l-7 7M4.5 6v5.5H10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 16 16"><path d="M2 11.5l4-4 3 3 5-5M10 5.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 8h13l-3-3M19 16H6l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+  <!-- Gradient map: recolours the hero video into Griv lava / cream -->
+  <filter id="gmap" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.165 0.202 0.240 0.278 0.315 0.353 0.391 0.428 0.466 0.504 0.541 0.588 0.634 0.681 0.727 0.773 0.820 0.866 0.913 0.959 0.971 0.975 0.979 0.982 0.986 0.989 0.993 0.996 1.000 1.000 1.000 1.000 1.000 1.000 1.000 0.999 0.999 1.000 1 1 1"/><feFuncG type="table" tableValues="0.055 0.068 0.082 0.095 0.108 0.122 0.135 0.148 0.162 0.175 0.188 0.213 0.237 0.261 0.285 0.310 0.334 0.358 0.383 0.407 0.434 0.462 0.490 0.518 0.547 0.575 0.603 0.631 0.659 0.691 0.723 0.755 0.787 0.819 0.851 0.914 0.963 0.995 1 1 1"/><feFuncB type="table" tableValues="0.012 0.011 0.009 0.008 0.007 0.006 0.005 0.004 0.002 0.001 0.000 0.002 0.004 0.006 0.009 0.011 0.013 0.015 0.017 0.019 0.054 0.097 0.141 0.184 0.227 0.270 0.314 0.357 0.400 0.455 0.510 0.565 0.620 0.675 0.729 0.846 0.934 0.992 1 1 1"/></feComponentTransfer></filter>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="Griv Finance home">
+      <span class="brand-tile"><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg></span>
+      <span class="brand-name">Griv Finance</span>
+    </a>
+    <ul class="nav-l">
+      <li><a href="/">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#features">Personal</a></li>
+      <li><a href="#business">Business</a></li>
+    </ul>
+    <ul class="nav-r">
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#faq">Contact</a></li>
+      <li><a class="nav-login" href="#">Log in</a></li>
+    </ul>
+    <a class="btn btn-sm nav-cta" href="#">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </nav>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <a href="/">Home</a>
+    <a href="#">About</a>
+    <a href="#features">Personal</a>
+    <a href="#business">Business</a>
+    <a href="#faq">FAQ</a>
+    <a href="#faq">Contact</a>
+    <a href="#">Log in</a>
+    <a class="btn" href="#">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1 · Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="hero-h">
+        <span class="hh-a">Move Money</span>
+        <span class="hh-mark"><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg></span>
+        <span class="hh-b">Without Borders</span>
+      </h1>
+      <p class="hero-sub">Send money into Africa and out to the world. One place for family transfers, supplier payments and getting paid by clients abroad.</p>
+      <a class="btn" href="#">Send Money Now <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+    <div class="dome-clip">
+      <div class="dome">
+        <video class="dome-video" src="/assets/media/hero-globe.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <div class="paid" aria-hidden="true">
+          <p class="paid-h"><span class="paid-ic"><svg viewBox="0 0 16 16"><use href="#i-check"/></svg></span>Payment success!</p>
+          <p class="paid-d"><span>Sent</span><strong>1,100.00 GBP</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Ticker (what you can do; config-driven) -->
+  
+  <section class="tk" aria-label="What you can do with Griv Finance">
+    <div class="tk-rail"><div class="tk-track"><span class="tk-item">Send to Africa</span><span class="tk-item">Receive from abroad</span><span class="tk-item">Pay suppliers</span><span class="tk-item">Get paid by clients</span><span class="tk-item">Personal transfers</span><span class="tk-item">Business payments</span></div><div class="tk-track" aria-hidden="true"><span class="tk-item">Send to Africa</span><span class="tk-item">Receive from abroad</span><span class="tk-item">Pay suppliers</span><span class="tk-item">Get paid by clients</span><span class="tk-item">Personal transfers</span><span class="tk-item">Business payments</span></div></div>
+  </section>
+  
+
+  <!-- 3 · Features -->
+  <section class="sec feats" id="features">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 class="h2">Our Features</h2>
+        <p class="sub">Everything you need to move money in and out of Africa</p>
+      </header>
+      <div class="fgrid">
+        <article class="fcard t-cream">
+          <h3>Send money to anyone</h3>
+          <div class="ring" aria-hidden="true">
+            <div class="ring-spin">
+              <img style="--i:0" src="/assets/media/avatars/a1.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:1" src="/assets/media/avatars/a3.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:2" src="/assets/media/avatars/a5.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:3" src="/assets/media/avatars/a7.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:4" src="/assets/media/avatars/a9.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:5" src="/assets/media/avatars/a11.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:6" src="/assets/media/avatars/a13.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:7" src="/assets/media/avatars/a15.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:8" src="/assets/media/avatars/a17.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:9" src="/assets/media/avatars/a19.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:10" src="/assets/media/avatars/a20.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:11" src="/assets/media/avatars/a18.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:12" src="/assets/media/avatars/a16.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:13" src="/assets/media/avatars/a14.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:14" src="/assets/media/avatars/a12.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:15" src="/assets/media/avatars/a10.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:16" src="/assets/media/avatars/a8.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:17" src="/assets/media/avatars/a6.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:18" src="/assets/media/avatars/a4.jpg" alt="" width="71" height="71" loading="lazy">
+              <img style="--i:19" src="/assets/media/avatars/a2.jpg" alt="" width="71" height="71" loading="lazy">
+            </div>
+          </div>
+          <p>Send to family, friends and businesses across Africa and around the world.</p>
+        </article>
+
+        <article class="fcard t-yellow">
+          <h3>Receive money from abroad</h3>
+          <div class="rcv" aria-hidden="true">
+            <div class="rcv-top">
+              <span class="rcv-brand"><svg><use href="#mark"/></svg>Incoming</span>
+              <span class="rcv-flags"><img src="/assets/flags/de.svg" alt="" width="22" height="22"><img src="/assets/flags/gh.svg" alt="" width="22" height="22"></span>
+            </div>
+            <p class="rcv-amt">€2,400.00</p>
+            <div class="rcv-row"><span>From a client in Berlin</span><span>To Accra</span></div>
+            <div class="rcv-foot"><span>Status</span><span class="rcv-ok"><svg viewBox="0 0 16 16"><use href="#i-check"/></svg>Received</span></div>
+          </div>
+          <p>Get paid by clients and loved ones overseas, straight into Africa.</p>
+        </article>
+
+        <article class="fcard t-peri">
+          <h3>Pay suppliers worldwide</h3>
+          <div class="pills" aria-hidden="true">
+            <div class="pill p1"><img src="/assets/flags/cn.svg" alt="" width="52" height="52"><span class="pill-v">¥24,000</span><span class="pill-u">paid</span></div>
+            <div class="pill p2"><img src="/assets/flags/gb.svg" alt="" width="36" height="36"><span class="pill-v">£3,150</span><span class="pill-u">paid</span></div>
+            <div class="pill p3"><img src="/assets/flags/ae.svg" alt="" width="30" height="30"><span class="pill-v">AED 9,800</span><span class="pill-u">paid</span></div>
+          </div>
+          <p>Settle invoices with suppliers abroad, from Africa, without the back-and-forth.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · One place, both directions -->
+  <section class="sec split">
+    <div class="wrap split-grid">
+      <div class="split-copy">
+        <h2 class="h2 h2-left">One place for money in and out</h2>
+        <p class="lead">Send to Africa, receive from abroad and keep every transfer in one view, for your family and for your business.</p>
+        <ul class="chips">
+          <li>Send to Africa</li>
+          <li>Receive from abroad</li>
+          <li>Personal transfers</li>
+          <li>Business payments</li>
+        </ul>
+        <a class="btn" href="#">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="panel t-cream-deep" aria-hidden="true">
+        <div class="wallet">
+          <div class="w-top"><span>Sent this month</span><span class="w-plus"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></div>
+          <p class="w-amt">£4,820.00 <svg class="w-eye" viewBox="0 0 24 24"><use href="#i-eye"/></svg></p>
+          <p class="w-chip"><span>12 <svg viewBox="0 0 16 16"><use href="#i-trend"/></svg></span> transfers</p>
+          <hr>
+          <div class="w-btns"><span class="w-b w-b1"><svg viewBox="0 0 16 16"><use href="#i-out"/></svg>Send</span><span class="w-b w-b2"><svg viewBox="0 0 16 16"><use href="#i-in"/></svg>Receive</span></div>
+          <p class="w-note">Track every transfer, <b>both directions</b></p>
+        </div>
+        <div class="txrow">
+          <img src="/assets/media/avatars/tx.jpg" alt="" width="64" height="64" loading="lazy">
+          <div><p class="tx-n">Kwame Mensah</p><p class="tx-d">Dec 2, 2026</p></div>
+          <p class="tx-a">+ €250</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Business -->
+  <section class="sec split split-rev" id="business">
+    <div class="wrap split-grid">
+      <div class="panel t-peri" aria-hidden="true">
+        <img class="flag f1" src="/assets/flags/ng.svg" alt="" width="88" height="88">
+        <img class="flag f2" src="/assets/flags/cn.svg" alt="" width="60" height="60">
+        <img class="flag f3" src="/assets/flags/gb.svg" alt="" width="58" height="58">
+        <div class="receipt">
+          <div class="rc-badge"><svg viewBox="0 0 16 16"><use href="#i-check"/></svg></div>
+          <p class="rc-h">Payment Success</p>
+          <p class="rc-s">The payment has been sent successfully to your supplier</p>
+          <p class="rc-l">Total Payment</p>
+          <p class="rc-amt">€5,200.00</p>
+          <div class="rc-cut"></div>
+          <span class="rc-btn">Done</span>
+        </div>
+      </div>
+      <div class="split-copy">
+        <h2 class="h2 h2-left">Built for businesses that trade across borders</h2>
+        <p class="lead">Pay suppliers abroad and get paid by clients anywhere, from Africa and into Africa, without juggling banks and agents.</p>
+        <a class="btn" href="#">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Phone banner -->
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="banner">
+        <div class="photo" aria-hidden="true">
+          <img src="/assets/media/phone-banner.webp" alt="" width="1965" height="2400" loading="lazy">
+          <div class="screen">
+            <div class="s-status"><span>9:41</span><span class="s-notch"></span><span class="s-sig"></span></div>
+            <div class="s-head">
+              <div class="s-row"><svg class="s-logo"><use href="#mark"/></svg><span class="s-gear"></span></div>
+              <div class="s-row s-hello"><div><p class="s-hi">Hello Ama,</p><p class="s-cap">Sent this month</p></div><p class="s-bal">£1,240</p></div>
+              <div class="s-acts"><span><svg viewBox="0 0 16 16"><use href="#i-out"/></svg>Send</span><span><svg viewBox="0 0 16 16"><use href="#i-in"/></svg>Receive</span><span><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg>History</span></div>
+            </div>
+            <p class="s-title">Recent transfers</p>
+            <div class="s-cards">
+              <div class="s-card"><img src="/assets/flags/gb.svg" alt=""><p class="s-amt">£850.00</p><p class="s-sm">Received · London</p></div>
+              <div class="s-card"><img src="/assets/flags/ng.svg" alt=""><p class="s-amt">£120.00</p><p class="s-sm">Sent · Lagos</p></div>
+            </div>
+            <div class="s-list">
+              <div><span>Supplier invoice</span><b class="neg">−$640.00</b></div>
+              <div><span>Client payment</span><b class="pos">+€1,300.00</b></div>
+            </div>
+            <div class="s-tab"><i></i><i></i><span class="s-fab"><svg viewBox="0 0 24 24"><use href="#i-swap"/></svg></span><i></i><i></i></div>
+          </div>
+        </div>
+        <h2 class="banner-h">Send and receive,<br>right from your phone</h2>
+        <div class="banner-cta"><a class="btn" href="#">Get started <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </div>
+
+      
+      <div class="stats">
+      <div class="stat"><p class="stat-v">2-way</p><p class="stat-l">Money into and out of Africa</p></div>
+      <div class="stat"><p class="stat-v">Personal</p><p class="stat-l">Send to family and friends</p></div>
+      <div class="stat"><p class="stat-v">Business</p><p class="stat-l">Pay suppliers, get paid by clients</p></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- 7 · Testimonials (real quotes only; hidden while empty) -->
+  
+
+  <!-- 8 · FAQ -->
+  <section class="sec faq" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="sec-head"><h2 class="h2">Got Questions?<br>We’ve Got Answers</h2></header>
+      <div class="qa-list">
+        <details class="qa" open>
+          <summary>Which way can I send money?<span class="qa-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></summary>
+          <div class="qa-a"><p>Both ways. Send money into Africa from abroad, or send from Africa to the rest of the world.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Can I use Griv Finance for business payments?<span class="qa-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></summary>
+          <div class="qa-a"><p>Yes. Businesses can pay suppliers abroad and receive money from clients overseas, alongside personal transfers to family and friends.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Which countries and currencies are supported?<span class="qa-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></summary>
+          <div class="qa-a"><p>We’re publishing the full list of supported countries and currencies on this page. If you need a specific route, get in touch and we’ll tell you where it stands.</p></div>
+        </details>
+        <details class="qa">
+          <summary>How much does a transfer cost?<span class="qa-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></summary>
+          <div class="qa-a"><p>Pricing will be published here. We won’t hide fees in the exchange rate small print.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Who is behind Griv Finance?<span class="qa-btn" aria-hidden="true"><svg viewBox="0 0 16 16"><use href="#i-plus"/></svg></span></summary>
+          <div class="qa-a"><p>Griv Finance is the money transfer arm of Griv, the company behind the Griv payments and commerce platform for businesses.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Word band -->
+  <section class="band" aria-hidden="true">
+    <div class="band-rail">
+      <div class="band-track"><span>Secure Payments</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Fast Transfers</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Live Tracking</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Transparent Pricing</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg></div>
+      <div class="band-track"><span>Secure Payments</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Fast Transfers</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Live Tracking</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span>Transparent Pricing</span><svg class="" aria-hidden="true" focusable="false"><use href="#mark"/></svg></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-l">
+        <a class="foot-mark" href="/" aria-label="Griv Finance home">
+          <svg viewBox="0 0 1566 1566" aria-hidden="true"><use href="#mark" x="70" y="70" width="1496" height="1496" class="fm-shadow"/><use href="#mark" width="1496" height="1496" class="fm-face"/></svg>
+        </a>
+        <form class="sub-form" data-endpoint="" novalidate>
+          <label class="sr" for="sub-email">Email address</label>
+          <input id="sub-email" name="email" type="email" placeholder="Enter your email.." autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-out"/></svg></button>
+        </form>
+        <p class="sub-note" role="status" aria-live="polite"><span class="dot"></span><span class="sub-msg">Subscribe for updates, new features and money transfer tips.</span></p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="fh">Products</p><ul><li><a href="#features">Send money</a></li><li><a href="#features">Receive money</a></li><li><a href="#business">Business payments</a></li><li><a href="#features">Supplier payments</a></li></ul></div>
+        <div><p class="fh">Company</p><ul><li><a href="#">About Griv</a></li><li><a href="#faq">Contact Us</a></li></ul></div>
+        <div><p class="fh">Support</p><ul><li><a href="#">Help Center</a></li><li><a href="#faq">FAQs</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Privacy Policy</a></li></ul></div>
+        
+      </div>
+    </div>
+    <div class="foot-bot">
+      <p>© 2026 Griv Finance. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
